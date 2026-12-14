@@ -2360,7 +2360,7 @@ function computeWinnerAnswers(){
   }
   answers.push({group: 'Report dropdowns', field: 'Betting progression', value: prog, why: progWhy});
 
-  // ---------- Bet continuity (exact report options) ----------
+  // ---------- Betting pattern (exact report options) ----------
   // A skip counts as a skip — one gap = one skip, however many rounds the gap
   // hides (the est. missed count is secondary info, shown in the why-line/tooltip)
   let skipShare = (RoundSkipp > 0) ? RoundSkipp / rounds * 100 : 0;
@@ -2379,7 +2379,7 @@ function computeWinnerAnswers(){
   else if(RoundSkipp == 0){ contWhy = rounds + ' played rounds, no skip gaps (' + currentBreakRules().SKIP_MIN + '–' + currentBreakRules().SKIP_MAX + ' min)'; }
   else{ contWhy = RoundSkipp + ' skip gap(s) of ' + rounds + ' played rounds (' + fmtNum(skipShare, 0) + '%)' +
         (EstSkippedRounds > 0 ? ' · est. ~' + EstSkippedRounds + ' rounds missed' : ''); }
-  answers.push({group: 'Report dropdowns', field: 'Bet continuity', value: cont, why: contWhy});
+  answers.push({group: 'Report dropdowns', field: 'Betting pattern', value: cont, why: contWhy});
 
   // ---------- Breaks during analysis (exact report options) ----------
   let S = ShortBreak, L = LongBreak, T = S + L;
