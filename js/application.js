@@ -2331,7 +2331,7 @@ function computeWinnerAnswers(){
 
   let prog;
   if(rounds <= 1){ prog = 'Other one'; }
-  else if(martingeil >= 1 && negPct >= 50){ prog = 'Martingale betting system'; }
+  else if(martingeil >= 1 && negPct >= 50){ prog = 'Martingale betting pattern'; }
   else if(samePct >= 70){ prog = 'Flat wagers'; }
   else if(raiseDominant){ prog = 'Progressive betting'; }
   else if(erratic){ prog = 'Chaotic wagers, regardless to previous game outcome'; }
@@ -2340,10 +2340,10 @@ function computeWinnerAnswers(){
   else if(upPct2 >= 85){ prog = 'Positive progression'; }
   else if(upPct2 >= 60){ prog = 'Progressive betting'; }
   else if(samePct >= 50){ prog = 'Mainly flat wagers'; }
-  else if(negPct >= 20 && upPct2 >= 20 && samePct >= 25){ prog = 'Chaotic, however at some passages flat wagers'; }
-  else if(negPct >= 20 && upPct2 >= 20 && negPct > upPct2){ prog = 'Chaotic, at some passages negative progression is selected'; }
+  else if(negPct >= 20 && upPct2 >= 20 && samePct >= 25){ prog = 'Chaotic, occasionally with flat wagers or negative progression'; }
+  else if(negPct >= 20 && upPct2 >= 20 && negPct > upPct2){ prog = 'Chaotic, occasionally with negative progression'; }
   else if(negPct >= 20 && upPct2 >= 20){ prog = 'Chaotic wagers, regardless to previous game outcome'; }
-  else if(negPct >= 30 && samePct >= 20 && negPct >= samePct){ prog = 'Negative progression, however at some passages flat'; }
+  else if(negPct >= 30 && samePct >= 20 && negPct >= samePct){ prog = 'Negative progression, occasionally with flat wagers'; }
   else if(upPct2 >= 30 && samePct >= 20 && upPct2 > samePct){ prog = 'Progressive betting'; }
   else if(samePct >= negPct && samePct >= upPct2){ prog = 'Mainly flat wagers'; }
   else if(negPct >= upPct2){ prog = 'Mainly negative betting progression'; }
@@ -2365,13 +2365,13 @@ function computeWinnerAnswers(){
   // hides (the est. missed count is secondary info, shown in the why-line/tooltip)
   let skipShare = (RoundSkipp > 0) ? RoundSkipp / rounds * 100 : 0;
   let cont;
-  if(rounds == 1){ cont = 'Only one game round held'; }
-  else if(rounds <= 4){ cont = 'Held only few game rounds'; }
+  if(rounds == 1){ cont = 'Only one round played'; }
+  else if(rounds <= 4){ cont = 'Played only a few rounds'; }
   else if(rounds <= 10){ cont = RoundSkipp == 0 ? 'Short session, without skipping game rounds' : 'Short session, not many games in a row'; }
   else if(skipShare == 0){ cont = rounds >= 30 ? 'Plays many rounds in a row without skipping rounds' : 'Does not skip game rounds'; }
-  else if(RoundSkipp == 1){ cont = 'Mainly sequential games, one skip during the session'; }
-  else if(skipShare <= 5){ cont = 'Mainly sequential games, occasional skips'; }
-  else if(skipShare <= 15){ cont = 'Sequential games, however at some passages skips rounds'; }
+  else if(RoundSkipp == 1){ cont = 'Mainly plays consecutive rounds but occasionally skips rounds'; }
+  else if(skipShare <= 5){ cont = 'Rarely skips rounds'; }
+  else if(skipShare <= 15){ cont = 'Plays consecutive rounds but skips rounds from time to time'; }
   else if(skipShare <= 40){ cont = 'Skips rounds time to time'; }
   else{ cont = 'Often skips rounds'; }
   let contWhy;
@@ -2384,10 +2384,10 @@ function computeWinnerAnswers(){
   // ---------- Breaks during analysis (exact report options) ----------
   let S = ShortBreak, L = LongBreak, T = S + L;
   let br;
-  if(rounds == 1){ br = 'Only one game round held'; }
-  else if(T == 0){ br = 'No breaks during the session'; }
-  else if(T == 1){ br = L == 1 ? 'One long break' : 'One short break'; }
-  else if(T == 2){ br = L == 2 ? 'Two long breaks' : (S == 2 ? 'Two short breaks' : 'One short and one long break'); }
+  if(rounds == 1){ br = 'Only one round played'; }
+  else if(T == 0){ br = 'No breaks during the reviewed period'; }
+  else if(T == 1){ br = 'One break during the reviewed period'; }
+  else if(T == 2){ br = 'Two breaks during the reviewed period'; }
   else if(L == 0 && S <= 5){ br = 'Several short breaks'; }
   else if(S == 0 && L <= 5){ br = 'Several long breaks'; }
   else if(L > 0 && S > 0 && T <= 7){ br = 'Several long and short breaks'; }
